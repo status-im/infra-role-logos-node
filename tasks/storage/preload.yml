@@ -7,7 +7,6 @@
     group: '{{ logos_node_host_uid }}'
     mode: 0644
   loop: '{{ logos_node_storage_preload_content | default([]) }}'
-  when: logos_node_storage_role == 'rs'
 
 - name: Upload preload content to storage module
   shell: >
@@ -15,6 +14,6 @@
     logosctl
     call storage_module uploadUrl /content/{{ item.url | basename }} {{ item.block_size }} true
   loop: '{{ logos_node_storage_preload_content | default([]) }}'
-  when: logos_node_storage_role == 'rs' and logos_node_storage_preload_content | length > 0
+  when: logos_node_storage_preload_content | length > 0
   changed_when: false
   failed_when: false
