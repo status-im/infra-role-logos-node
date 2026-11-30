@@ -75,7 +75,9 @@ services:
 {% if logos_node_storage_enabled | bool %}
       STORAGE_NAT: '{{ logos_node_storage_nat }}'
       STORAGE_NET_PRIVKEY: '/conf/storage_key'
+{% if logos_node_storage_bootstrap_nodes | default([]) | length > 0 %}
       STORAGE_BOOTSTRAP_NODE: '{{ logos_node_storage_bootstrap_nodes | join(";") }}'
+{% endif %}
 {% if logos_node_storage_api_enabled | bool %}
       STORAGE_API_BINDADDR: '{{ logos_node_storage_api_bindaddr }}'
       STORAGE_API_PORT: '{{ logos_node_storage_api_port }}'
