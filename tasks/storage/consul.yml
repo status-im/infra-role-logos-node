@@ -23,7 +23,6 @@
           libp2p_pub_key: '{{ logos_node_storage_libp2p_pub_key | default("none") }}'
           lib_version: '{{ logos_node_storage_lib_version | default("none") }}'
           module_version: '{{ logos_node_storage_module_version | default("none") }}'
-          role: '{{ logos_node_storage_role | default("mp") }}'
           image: '{{ logos_node_cont_image }}'
           commit: '{{ logos_node_cont.container.Config.Labels.commit | default("unknown") }}'
         checks:

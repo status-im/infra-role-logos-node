@@ -85,10 +85,7 @@ logos_node_delivery_rln_sequencer_url: ''
 logos_node_storage_tcp_port: 8080
 logos_node_storage_nat: 'extip:{{ logos_node_public_address }}'
 
-logos_node_storage_role: 'mp'
 logos_node_storage_no_bootstrap: false
-logos_node_storage_dht_mix_proxy: []
-logos_node_storage_mix_pool_relays: []
 
 logos_node_storage_api_enabled: false
 logos_node_storage_api_bindaddr: '127.0.0.1'
