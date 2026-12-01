@@ -73,6 +73,9 @@ services:
 {% endif %}
 {% endif %}
 {% if logos_node_storage_enabled | bool %}
+      STORAGE_LISTEN_PORT: '{{ logos_node_storage_tcp_port }}'
+# TODO: move to config file
+      STORAGE_DHT_PROXY_SERVER: 'true'
       STORAGE_NAT: '{{ logos_node_storage_nat }}'
       STORAGE_NET_PRIVKEY: '/conf/storage_key'
 {% if logos_node_storage_bootstrap_nodes | default([]) | length > 0 %}
