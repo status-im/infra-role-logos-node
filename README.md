@@ -71,6 +71,13 @@ logos_node_delivery_kad_bootstrap_nodes:
 ```
 The key is a hex protobuf secp256k1 key, e.g. `08021220$(openssl rand -hex 32)`. The image must be built with `LIBP2P_VERSION`.
 
+`libp2p_module` has its own connection limits. Once inbound is full it resets every new connection:
+```yaml
+logos_node_libp2p_max_connections: 300
+logos_node_libp2p_max_in_connections: 250
+logos_node_libp2p_max_out_connections: 50
+```
+
 RLN is configured through the delivery module's presets file; the delivery module loads `liblogos_rln_module` itself. The node config has no `preset`, so the file sets the `""` entry:
 ```yaml
 logos_node_delivery_rln_enabled: true

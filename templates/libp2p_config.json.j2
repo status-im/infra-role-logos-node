@@ -3,5 +3,8 @@
   "transport": "tcp",
   "privKey": "{{ logos_node_libp2p_key | mandatory }}",
   "natExplicitIp": "{{ logos_node_public_address }}",
+  "maxConnections": {{ logos_node_libp2p_max_connections }},
+  "maxInConnections": {{ logos_node_libp2p_max_in_connections }},
+  "maxOutConnections": {{ logos_node_libp2p_max_out_connections }},
   "mountGossipsub": false
 }

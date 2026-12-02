@@ -72,6 +72,9 @@ logos_node_delivery_kad_discovery_plugin_enabled: false
 logos_node_delivery_kad_discovery_plugin_p2p_tcp_port: 30304
 # Mandatory when enabled. Keep it in vault, per host: 08021220 + 32 random hex bytes.
 #logos_node_libp2p_key: ~
+logos_node_libp2p_max_connections: 300
+logos_node_libp2p_max_in_connections: 250
+logos_node_libp2p_max_out_connections: 50
 
 # RLN
 logos_node_delivery_rln_enabled: false
