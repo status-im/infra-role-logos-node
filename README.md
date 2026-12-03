@@ -97,14 +97,12 @@ logos_node_delivery_websocket_domain: '{{ dns_entry }}'
 
 ## Storage Module
 
-Nodes take one of two roles - `mp` (mix provider) or `rs` (regular storage):
+After first node running - others can use it to bootstrap:
 ```yaml
-logos_node_storage_role: 'mp'
-logos_node_storage_mix_pool_relays: []
-logos_node_storage_bootstrap_nodes: []
+logos_node_storage_bootstrap_nodes: ['spr:ABCDEF']
 ```
 
-Content can be preloaded on RS nodes via `logos_node_storage_preload_content`.
+Content can be preloaded nodes via `logos_node_storage_preload_content`.
 
 ## Blockchain Module
 

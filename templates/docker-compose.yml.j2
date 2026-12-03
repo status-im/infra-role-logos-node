@@ -24,9 +24,6 @@ services:
 {% endif %}
 {% endif %}
 {% if logos_node_storage_enabled | bool %}
-{% if logos_node_storage_role | default('mp') == 'rs' %}
-      - '{{ logos_node_conf_path }}/mix-pool.json:/conf/mix-pool.json:ro'
-{% endif %}
       - '{{ logos_node_conf_path }}/storage_key:/conf/storage_key:ro'
       - '{{ logos_node_cont_vol }}/data:{{ logos_node_storage_data_dir }}'
       - '{{ logos_node_storage_content_dir }}:/content'
@@ -76,18 +73,13 @@ services:
 {% endif %}
 {% endif %}
 {% if logos_node_storage_enabled | bool %}
+      STORAGE_LISTEN_PORT: '{{ logos_node_storage_tcp_port }}'
+# TODO: move to config file
+      STORAGE_DHT_PROXY_SERVER: 'true'
       STORAGE_NAT: '{{ logos_node_storage_nat }}'
       STORAGE_NET_PRIVKEY: '/conf/storage_key'
-{% if logos_node_storage_no_bootstrap | bool %}
-      STORAGE_NO_BOOTSTRAP_NODE: 'true'
-{% elif logos_node_storage_bootstrap_nodes | length > 0 %}
+{% if logos_node_storage_bootstrap_nodes | default([]) | length > 0 %}
       STORAGE_BOOTSTRAP_NODE: '{{ logos_node_storage_bootstrap_nodes | join(";") }}'
-{% endif %}
-{% if logos_node_storage_dht_mix_proxy | default([]) | length > 0 %}
-      STORAGE_DHT_MIX_PROXY: '{{ logos_node_storage_dht_mix_proxy | join(";") }}'
-{% endif %}
-{% if logos_node_storage_role | default('mp') == 'rs' %}
-      STORAGE_MIX_POOL: '/conf/mix-pool.json'
 {% endif %}
 {% if logos_node_storage_api_enabled | bool %}
       STORAGE_API_BINDADDR: '{{ logos_node_storage_api_bindaddr }}'
