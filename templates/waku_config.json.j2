@@ -14,8 +14,8 @@
     "{{ proto }}": {{ (proto in logos_node_delivery_protocols_enabled) | to_json }},
 {% endfor %}
     "logLevel": "{{ logos_node_log_level }}",
-{% if 'store' in logos_node_delivery_protocols_enabled and logos_node_delivery_store_db_url %}
-    "storeMessageDbUrl": "{{ logos_node_delivery_store_db_url }}",
+{% if 'store' in logos_node_delivery_protocols_enabled %}
+    "storeMessageDbUrl": "{{ logos_node_delivery_store_db_url | mandatory }}",
     "storeMessageRetentionPolicy": "{{ logos_node_delivery_store_retention_policy }}",
 {% endif %}
 {% if 'mix' in logos_node_delivery_protocols_enabled %}

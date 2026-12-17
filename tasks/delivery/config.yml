@@ -1,10 +1,14 @@
 ---
-- name: Check logos_node_delivery_store_db_url for $ sign
-  assert:
-    that: "{{ not logos_node_delivery_store_db_url | regex_search('\\$') }}"
-    fail_msg: 'Do not use $ (dollar) sign in passwords'
+- name: Check logos_node_delivery_store_db_url
+  ansible.builtin.assert:
+    that:
+      - logos_node_delivery_store_db_url | default('', true) | length > 0
+      - "'$' not in (logos_node_delivery_store_db_url | default('', true))"
+    fail_msg: >-
+      logos_node_delivery_store_db_url must be set when 'store' is enabled,
+      and must not contain a $ (dollar) sign
     quiet: true
-  when: logos_node_delivery_store_db_url != ''
+  when: "'store' in logos_node_delivery_protocols_enabled"
   no_log: true
 
 - name: Create delivery config file

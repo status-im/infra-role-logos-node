@@ -63,7 +63,9 @@ services:
       com.centurylinklabs.watchtower.enable: '{{ logos_node_watchtower_enabled | to_json }}'
     environment:
 {% if logos_node_delivery_enabled | bool %}
-      STORE_DB_URL: '{{ logos_node_delivery_store_db_url }}'
+{% if 'store' in logos_node_delivery_protocols_enabled %}
+      STORE_DB_URL: {{ logos_node_delivery_store_db_url | mandatory }}
+{% endif %}
 {% if logos_node_delivery_kad_discovery_plugin_enabled | bool %}
       LIBP2P_MODULE_CONFIG: '/conf/libp2p_config.json'
 {% endif %}
