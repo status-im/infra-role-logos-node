@@ -31,10 +31,10 @@ Per-module tasks are enabled automatically based on `logos_node_modules`.
 
 ## Delivery Module
 
-Node identity from Vault:
+Generate node identity with `openssl rand -hex 32`:
 ```yaml
-logos_node_delivery_key: '{{ lookup("vault", "delivery/nodekeys", field=hostname) }}'
-logos_node_delivery_mix_key: '{{ lookup("vault", "delivery/mixkeys", field=hostname) }}'
+logos_node_delivery_key: '0d1755b09217d0a8a44e0adecd7d675c515c3f1675300c956bb6ec53dde6a45f'
+logos_node_delivery_mix_key: '10acb834c1c3407f331d834fceabf69b5045edf7aaaa39ac0e07b6f7f3b9afdb'
 ```
 
 Protocols are defined as a single list, used both for templating the JSON config and for the Consul `protocols` metadata read by `wakucanary`:
@@ -65,7 +65,7 @@ Kademlia can run in `libp2p_module` instead of in-process. It listens on its own
 ```yaml
 logos_node_delivery_kad_discovery: false
 logos_node_delivery_kad_discovery_plugin_enabled: true
-logos_node_libp2p_key: '{{ lookup("vault", "delivery/libp2pkeys", field=hostname) }}'
+logos_node_libp2p_key: '0802122036368a89399b7fd00d6080b169118c12e8bda28b4fddf85d43153698ea8abfe9'
 logos_node_delivery_kad_bootstrap_nodes:
   - '/dns4/node1.example.com/tcp/30304/p2p/16Uiu2HAm...'
 ```
@@ -96,6 +96,11 @@ logos_node_delivery_websocket_domain: '{{ dns_entry }}'
 ```
 
 ## Storage Module
+
+Generate node identity with `printf '08021220'; openssl rand -hex 32`
+```yaml
+logos_node_storage_key: '08021220a11d9bb56903e5a15184a6fd77299885658ba1abe50773a0ce1aa702252dd7f2'
+```
 
 After first node running - others can use it to bootstrap:
 ```yaml
