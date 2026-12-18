@@ -10,6 +10,9 @@
 {% if logos_node_delivery_max_pure_libp2p_peers %}
     "maxPureLibp2pPeers": {{ logos_node_delivery_max_pure_libp2p_peers }},
 {% endif %}
+{% if logos_node_delivery_colocation_limit is defined %}
+    "colocationLimit": {{ logos_node_delivery_colocation_limit }},
+{% endif %}
 {% for proto in logos_node_delivery_protocols_available %}
     "{{ proto }}": {{ (proto in logos_node_delivery_protocols_enabled) | to_json }},
 {% endfor %}

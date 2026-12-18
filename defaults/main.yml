@@ -51,6 +51,7 @@ logos_node_delivery_kad_discovery: false
 
 logos_node_delivery_max_connections: 150
 logos_node_delivery_max_pure_libp2p_peers: 0
+#logos_node_delivery_colocation_limit: 5
 
 logos_node_delivery_p2p_tcp_port: 30303
 logos_node_delivery_p2p_udp_port: 30303
