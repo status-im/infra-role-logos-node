@@ -53,11 +53,11 @@ storage_meta() {
 _dinfo() { query call delivery_module getNodeInfo "$1" | jq -r '.result.value // "none"'; }
 
 delivery_meta() {
-    local multiaddr=$(_dinfo MyMultiaddresses | tr ',' '\n' | grep '/dns4/' | head -1)
-    local mix=$(_dinfo MyMixPubKey | sed 's/^0x//')
+    local multiaddr=$(_dinfo Multiaddrs | tr ',' '\n' | grep '/dns4/' | head -1)
+    local mix=$(_dinfo MixPubKey | sed 's/^0x//')
     printf '%s\n' \
-        "enr=$(_dinfo MyENR)" \
-        "peer_id=$(_dinfo MyPeerId)" \
+        "enr=$(_dinfo ENR)" \
+        "peer_id=$(_dinfo PeerId)" \
         "multiaddr=${multiaddr:-none}" \
         "mix_pub_key=${mix}" \
         "lib_version=$(_dinfo Version)" \
